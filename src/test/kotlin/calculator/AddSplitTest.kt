@@ -28,7 +28,7 @@ class AddSplitTest {
     }
 
     @Test
-    fun `커스텀 구분자로 숫자 하나만 있는 문자열을 분리한다`() {
+    fun `커스텀 구분자로 숫자 하나만 있는 문자열을 분리`() {
         val result = addSplit.customString("//;\\n1")
         assertThat(result).containsExactly("1")
     }
