@@ -2,47 +2,31 @@ package calculator
 import camp.nextstep.edu.missionutils.Console
 
 fun main() {
-    println("덧셈할 문자열을 입력해 주세요.")
-    val input = Console.readLine() ?: ""
-    val addSplit = AddSplit()
-    val discrimination = Discrimination()
-    val numbers = addSplit.getNumbers(input)
-    discrimination.discriminate(numbers)
+    val app = Application()
+    app.run()
 }
 
-// 구분자 구분하기
-class AddSplit {
-    private val regex = """//(.)\\n(.*)""".toRegex()
+class Application() {
 
-    fun getNumbers(input : String): List<String> {
-        val matchResult = regex.find(input)
-        return if (matchResult != null) {
-            val delimiter = matchResult.groupValues[1]
-            val numbersPart = matchResult.groupValues[2]
-            numbersPart.split(delimiter, ",", ":")
-        } else {
-            input.split(",", ":")
-        }
+    private val addSplit = AddSplit()
+    private val caculator = Caculator()
+
+    // 사용자가 입력한 한 줄을 읽고 결과를 출력한다.
+    fun run() {
+        println("덧셈할 문자열을 입력해 주세요.")
+        val input = Console.readLine()
+        getResult(input)
     }
-}
 
-// 판별하기
-class Discrimination {
-    fun discriminate(numbers: List<String>) {
-        val filtered = numbers.filter { it.isNotBlank() }
-        if (filtered.isEmpty()) {
-            println("결과 : 0")
-            return
+    // 입력 문자열을 파싱하여 계산 결과를 출력한다.
+    fun getResult(input: String) {
+        val numbers: List<String> = when {
+            input.isEmpty() -> addSplit.emptyString()
+            addSplit.customString(input).isNotEmpty() -> addSplit.customString(input)
+            else -> addSplit.defaultString(input)
         }
 
-        var sum = 0
-        for (number in filtered) {
-            val num = number.toInt()
-            if (num < 0) {
-                throw IllegalArgumentException("음수는 사용할 수 없습니다.")
-            }
-            sum += num
-        }
-        println("결과 : $sum")
+        val result = caculator.addNumbers(numbers)
+        print("결과 : $result")
     }
 }
