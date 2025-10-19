@@ -18,7 +18,7 @@ class Application() {
         getResult(input)
     }
 
-    // 입력 문자열을 파싱하여 계산 결과를 출력한다.
+    // 입력 문자열을 타입별 처리 분리
     fun getResult(input: String) {
         val numbers: List<String> = when {
             input.isEmpty() -> addSplit.emptyString()
